@@ -12,7 +12,7 @@ import {
   CyclesOutline,
   EstimateOutline,
   LabelsOutline,
-  LayersOutline,
+  LayerStackOutline,
   ModuleOutline,
   ParentOutline,
   UpdatedAtOutline,
@@ -113,7 +113,7 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
 
       <div className={cn("flex flex-col gap-5", { "opacity-60": disabled })}>
         <IssueDetailSidebarGroup label={t("common.details")}>
-          <SidebarPropertyListItem icon={LayersOutline} label={t("issue_type.label", { count: 1 })}>
+          <SidebarPropertyListItem icon={LayerStackOutline} label={t("work_item_types.label")}>
             <TypeSelect
               value={issue.type_id}
               onChange={(val: string) =>

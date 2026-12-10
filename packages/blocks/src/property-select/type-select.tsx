@@ -6,7 +6,7 @@
 
 import { useMemo } from "react";
 // plane imports
-import { LayersOutline } from "@makeplane/propel/icons";
+import { LayerStackOutline } from "@makeplane/propel/icons";
 import type { TPaginatedResponse } from "@plane/types";
 // local imports
 import type { SelectPaginationParams, SelectTooltip, SelectVariant } from "../select/types";
@@ -85,14 +85,14 @@ export function TypeSelect(props: TypeSelectProps) {
       headerItems={clearable ? [clearOption] : undefined}
       getOptionValue={(type) => type.id}
       getOptionLabel={(type) => type.name}
-      getOptionIcon={() => <LayersOutline className="size-4 shrink-0 text-primary" />}
+      getOptionIcon={() => <LayerStackOutline className="size-4 shrink-0 text-primary" />}
     >
       <Select.Trigger<TypeOption>
         disabled={disabled}
         variant={variant}
         tabIndex={tabIndex}
         className={className}
-        prependIcon={<LayersOutline />}
+        prependIcon={<LayerStackOutline />}
         label={(types) => types[0]?.name ?? placeholder}
         tooltip={tooltip}
         data-testid={testId}

@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "Descrie pentru ce este destinat acest tip de element de lucru și când trebuie utilizat."
+        },
+        "is_epic": {
+          "label": "Acest tip reprezintă Epice"
         }
       }
     },

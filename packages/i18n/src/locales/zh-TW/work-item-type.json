@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "描述此工作項目類型的用途以及何時使用。"
+        },
+        "is_epic": {
+          "label": "此類型代表史詩"
         }
       }
     },

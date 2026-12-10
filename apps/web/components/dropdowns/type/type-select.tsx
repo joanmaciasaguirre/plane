@@ -59,7 +59,7 @@ export function TypeSelect(props: TypeSelectWebProps) {
     if (!tooltip) return undefined;
     const override = typeof tooltip === "object" ? tooltip : undefined;
     return {
-      heading: override?.heading ?? t("issue_type.label", { count: 1 }),
+      heading: override?.heading ?? t("work_item_types.label"),
       emptyContent: override?.emptyContent ?? t("common.none"),
     };
   }, [tooltip, t]);
@@ -89,7 +89,7 @@ export function TypeSelect(props: TypeSelectWebProps) {
       onChange={onChange}
       variant={variant}
       disabled={disabled}
-      placeholder={placeholder ?? t("issue_type.label", { count: 1 })}
+      placeholder={placeholder ?? t("work_item_types.label")}
       onClose={onClose}
       className={className}
       tooltip={resolvedTooltip}

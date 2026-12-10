@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "Décrivez à quoi sert ce type d'élément de travail et quand il doit être utilisé."
+        },
+        "is_epic": {
+          "label": "Ce type représente des Epics"
         }
       }
     },

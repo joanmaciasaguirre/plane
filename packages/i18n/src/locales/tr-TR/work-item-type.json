@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "Bu iş öğesi tipinin ne için olduğunu ve ne zaman kullanılacağını açıklayın."
+        },
+        "is_epic": {
+          "label": "Bu tür Epikleri temsil eder"
         }
       }
     },

@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "Descreva para que serve este tipo de item de trabalho e quando deve ser usado."
+        },
+        "is_epic": {
+          "label": "Este tipo representa Epics"
         }
       }
     },

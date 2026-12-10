@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "Describe what this work item type is meant for and when it's to be used."
+        },
+        "is_epic": {
+          "label": "This type represents Epics"
         }
       }
     },

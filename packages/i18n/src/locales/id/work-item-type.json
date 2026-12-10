@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "Jelaskan untuk apa tipe item kerja ini dimaksudkan dan kapan akan digunakan."
+        },
+        "is_epic": {
+          "label": "Jenis ini merepresentasikan Epik"
         }
       }
     },

@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "Popíšte, na čo je tento typ pracovnej položky určený a kedy sa má používať."
+        },
+        "is_epic": {
+          "label": "Tento typ predstavuje epiky"
         }
       }
     },

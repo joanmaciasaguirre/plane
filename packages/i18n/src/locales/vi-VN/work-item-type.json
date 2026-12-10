@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "Mô tả loại mục công việc này dùng để làm gì và khi nào nên sử dụng nó."
+        },
+        "is_epic": {
+          "label": "Loại này đại diện cho Epic"
         }
       }
     },

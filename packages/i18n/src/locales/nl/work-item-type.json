@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "Beschrijf waar dit werkitemtype voor bedoeld is en wanneer je het gebruikt."
+        },
+        "is_epic": {
+          "label": "Dit type vertegenwoordigt Epics"
         }
       }
     },

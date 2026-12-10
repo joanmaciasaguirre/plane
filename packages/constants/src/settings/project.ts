@@ -102,7 +102,7 @@ export const PROJECT_SETTINGS: Record<TProjectSettingsTabs, TProjectSettingsItem
   },
   issue_types: {
     key: "issue_types",
-    i18n_label: "issue_type.settings_label",
+    i18n_label: "work_item_types.label",
     href: `/issue-types`,
     access: [EUserProjectRoles.ADMIN],
     highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/issue-types/`,

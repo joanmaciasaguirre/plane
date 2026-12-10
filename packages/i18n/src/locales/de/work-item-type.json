@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "Beschreiben Sie, wofür dieser Arbeitsaufgabentyp gedacht ist und wann er verwendet werden soll."
+        },
+        "is_epic": {
+          "label": "Dieser Typ steht für Epics"
         }
       }
     },

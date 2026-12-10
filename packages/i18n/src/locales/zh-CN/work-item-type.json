@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "描述此工作项类型的用途和使用时机。"
+        },
+        "is_epic": {
+          "label": "此类型代表史诗"
         }
       }
     },

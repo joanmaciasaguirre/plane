@@ -27,7 +27,7 @@ function IssueTypesSettingsPage() {
   const { workspaceUserInfo, allowPermissions } = useUserPermissions();
 
   const pageTitle = currentProjectDetails?.name
-    ? `${currentProjectDetails?.name} - ${t("issue_type.settings_label")}`
+    ? `${currentProjectDetails?.name} - ${t("work_item_types.label")}`
     : undefined;
 
   const canPerformProjectAdminActions = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.PROJECT);
@@ -44,8 +44,8 @@ function IssueTypesSettingsPage() {
       <PageHead title={pageTitle} />
       <section className="flex flex-col gap-y-4">
         <SettingsHeading
-          title={t("issue_type.settings_label")}
-          description={t("issue_type.settings_description")}
+          title={t("work_item_types.label")}
+          description={t("work_item_types.settings.types.description")}
           variant="h5"
         />
         <ProjectSettingsIssueTypeList

@@ -333,6 +333,9 @@
         },
         "description": {
           "placeholder": "Opisz, do czego służy ten typ elementu pracy i kiedy należy go używać."
+        },
+        "is_epic": {
+          "label": "Ten typ reprezentuje Epiki"
         }
       }
     },

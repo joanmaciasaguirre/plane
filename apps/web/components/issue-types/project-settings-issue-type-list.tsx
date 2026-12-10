@@ -15,7 +15,7 @@ import { IconButton } from "@makeplane/propel/components/icon-button";
 import { Icon } from "@makeplane/propel/components/icon";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { Switch } from "@makeplane/propel/components/switch";
-import { DeleteOutline, LayersOutline } from "@makeplane/propel/icons";
+import { DeleteOutline, LayerStackOutline } from "@makeplane/propel/icons";
 import { setPromiseToast, setToast } from "@plane/blocks/toast";
 import { ConfirmDialog } from "@plane/blocks/dialog";
 import { Loader } from "@plane/blocks/skeleton";
@@ -70,8 +70,17 @@ export function ProjectSettingsIssueTypeList(props: Props) {
       setNewName("");
       setNewIsEpic(false);
       revalidate();
+      setToast({
+        type: "success",
+        title: t("common.toast.success"),
+        message: t("work_item_types.create.toast.success.message"),
+      });
     } catch {
-      setToast({ type: "error", title: t("error"), message: t("issue_type.create_error") });
+      setToast({
+        type: "error",
+        title: t("common.toast.error"),
+        message: t("work_item_types.create.toast.error.message.default"),
+      });
     } finally {
       setCreating(false);
     }
@@ -84,11 +93,18 @@ export function ProjectSettingsIssueTypeList(props: Props) {
       : projectIssueType
         ? issueTypeService.disableProjectIssueType(workspaceSlug, projectId, projectIssueType.id)
         : Promise.resolve();
+    const action = enabled ? t("common.actions.enable") : t("common.actions.disable");
 
     setPromiseToast(promise.then(revalidate), {
-      loading: t("common.updating"),
-      success: { title: t("common.success"), message: () => t("common.updated_successfully") },
-      error: { title: t("error"), message: () => t("issue_type.update_error") },
+      loading: t("work_item_types.enable_disable.toast.loading", { action, name: issueType.name }),
+      success: {
+        title: t("common.toast.success"),
+        message: () => t("work_item_types.enable_disable.toast.success.message", { action, name: issueType.name }),
+      },
+      error: {
+        title: t("common.toast.error"),
+        message: () => t("work_item_types.enable_disable.toast.error.message", { action }),
+      },
     });
   };
 
@@ -99,8 +115,17 @@ export function ProjectSettingsIssueTypeList(props: Props) {
       await issueTypeService.deleteWorkspaceIssueType(workspaceSlug, typeToDelete.id);
       revalidate();
       setTypeToDelete(null);
+      setToast({
+        type: "success",
+        title: t("common.toast.success"),
+        message: t("work_item_types.settings.item_delete_confirmation.toast.success.message"),
+      });
     } catch {
-      setToast({ type: "error", title: t("error"), message: t("issue_type.delete_error") });
+      setToast({
+        type: "error",
+        title: t("common.toast.error"),
+        message: t("work_item_types.settings.item_delete_confirmation.toast.error.message"),
+      });
     } finally {
       setDeleting(false);
     }
@@ -122,18 +147,23 @@ export function ProjectSettingsIssueTypeList(props: Props) {
           <InputField
             size="lg"
             orientation="vertical"
-            label={t("issue_type.name_placeholder")}
+            label={t("work_item_types.create_update.form.name.placeholder")}
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
-            placeholder={t("issue_type.name_placeholder")}
+            placeholder={t("work_item_types.create_update.form.name.placeholder")}
           />
           <label className="mb-2 flex items-center gap-2 text-body-sm-regular text-secondary">
             <Checkbox checked={newIsEpic} onCheckedChange={(checked) => setNewIsEpic(checked === true)} />
-            {t("issue_type.epic_checkbox_label")}
+            {t("work_item_types.create_update.form.is_epic.label")}
           </label>
-          <Button variant="primary" size="md" disabled={!newName.trim() || creating} onClick={handleCreate}>
-            {t("issue_type.new_type")}
-          </Button>
+          <Button
+            variant="primary"
+            size="md"
+            stretch="auto"
+            disabled={!newName.trim() || creating}
+            onClick={handleCreate}
+            label={t("work_item_types.create.button")}
+          />
         </div>
       )}
 
@@ -143,12 +173,12 @@ export function ProjectSettingsIssueTypeList(props: Props) {
         return (
           <SettingsBoxedControlItem
             key={issueType.id}
-            icon={<Icon icon={LayersOutline} />}
+            icon={<Icon icon={LayerStackOutline} />}
             title={issueType.name}
             titleAccessory={
               <div className="flex items-center gap-1.5">
-                {issueType.is_epic && <Badge variant="neutral" size="xs" label={t("issue_type.epic_badge")} />}
-                {issueType.is_default && <Badge variant="brand" size="xs" label={t("issue_type.default_badge")} />}
+                {issueType.is_epic && <Badge variant="neutral" size="xs" label={t("common.epic")} />}
+                {issueType.is_default && <Badge variant="brand" size="xs" label={t("common.default")} />}
               </div>
             }
             description={issueType.description || undefined}
@@ -159,7 +189,7 @@ export function ProjectSettingsIssueTypeList(props: Props) {
                   checked={enabled}
                   onCheckedChange={(checked) => handleToggleEnabled(issueType, checked)}
                   disabled={disabled || issueType.is_default}
-                  aria-label={t("issue_type.enabled_for_project")}
+                  aria-label={enabled ? t("common.actions.disable") : t("common.actions.enable")}
                 />
                 {!issueType.is_default && !disabled && (
                   <IconButton
@@ -182,8 +212,8 @@ export function ProjectSettingsIssueTypeList(props: Props) {
         handleClose={() => setTypeToDelete(null)}
         handleSubmit={handleConfirmDelete}
         isSubmitting={deleting}
-        title={t("issue_type.delete_confirm_title")}
-        content={<>{t("issue_type.delete_confirm_description", { name: typeToDelete?.name ?? "" })}</>}
+        title={t("work_item_types.settings.item_delete_confirmation.title")}
+        content={<>{t("work_item_types.settings.item_delete_confirmation.description")}</>}
       />
     </div>
   );
