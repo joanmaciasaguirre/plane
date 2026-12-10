@@ -77,6 +77,11 @@ export const coreRoutes: RouteConfigEntry[] = [
           route(":workspaceSlug/time-reports", "./(all)/[workspaceSlug]/(projects)/time-reports/page.tsx"),
         ]),
 
+        // Activity Logs
+        layout("./(all)/[workspaceSlug]/(projects)/activity-logs/layout.tsx", [
+          route(":workspaceSlug/activity-logs", "./(all)/[workspaceSlug]/(projects)/activity-logs/page.tsx"),
+        ]),
+
         // Browse
         layout("./(all)/[workspaceSlug]/(projects)/browse/[workItem]/layout.tsx", [
           route(":workspaceSlug/browse/:workItem", "./(all)/[workspaceSlug]/(projects)/browse/[workItem]/page.tsx"),

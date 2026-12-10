@@ -425,6 +425,8 @@ class WorkspaceUserPreference(BaseModel):
         YOUR_WORK = "your_work", "Your Work"
         ARCHIVES = "archives", "Archives"
         STICKIES = "stickies", "Stickies"
+        TIME_REPORTS = "time_reports", "Time Reports"
+        ACTIVITY_LOGS = "activity_logs", "Activity Logs"
 
     workspace = models.ForeignKey(
         "db.Workspace",

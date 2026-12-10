@@ -31,6 +31,7 @@ function IssueTypesSettingsPage() {
     : undefined;
 
   const canPerformProjectAdminActions = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.PROJECT);
+  const canManageWorkspaceTypes = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.WORKSPACE);
   const canView = allowPermissions([EUserPermissions.ADMIN, EUserPermissions.MEMBER], EUserPermissionsLevel.PROJECT);
 
   if (workspaceUserInfo && !canView) {
@@ -51,7 +52,8 @@ function IssueTypesSettingsPage() {
         <ProjectSettingsIssueTypeList
           workspaceSlug={workspaceSlug.toString()}
           projectId={projectId.toString()}
-          disabled={!canPerformProjectAdminActions}
+          canManageProject={canPerformProjectAdminActions}
+          canManageWorkspace={canManageWorkspaceTypes}
         />
       </section>
     </SettingsContentWrapper>

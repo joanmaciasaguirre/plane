@@ -29,7 +29,7 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.response import Response
 
-from plane.app.permissions import ROLE, WorkspaceEntityPermission, WorkspaceViewerPermission
+from plane.app.permissions import ROLE, WorkspaceEntityPermission, WorkspaceViewerPermission, allow_permission
 
 # Module imports
 from plane.app.serializers import (
@@ -431,6 +431,33 @@ class WorkspaceUserActivityEndpoint(BaseAPIView):
                 ACTIVITY_ORDER_BY_ALLOWLIST,
                 "-created_at",
             ),
+            request=request,
+            queryset=queryset,
+            on_results=lambda issue_activities: IssueActivitySerializer(issue_activities, many=True).data,
+        )
+
+
+class WorkspaceActivityLogEndpoint(BaseAPIView):
+    """Work item activity across the projects of the workspace that the admin is a member of."""
+
+    @allow_permission([ROLE.ADMIN], level="WORKSPACE")
+    def get(self, request, slug):
+        queryset = IssueActivity.objects.filter(
+            ~Q(field__in=["comment", "vote", "reaction", "draft"]),
+            _visible_issues_q(request.user, prefix="issue__"),
+            workspace__slug=slug,
+            project__archived_at__isnull=True,
+        ).select_related("actor", "workspace", "issue", "project")
+
+        if projects := request.query_params.getlist("project"):
+            queryset = queryset.filter(project__in=projects)
+        if members := request.query_params.getlist("member"):
+            queryset = queryset.filter(actor__in=members)
+        if start_date := request.query_params.get("start_date"):
+            queryset = queryset.filter(created_at__date__gte=start_date)
+
+        return self.paginate(
+            order_by="-created_at",
             request=request,
             queryset=queryset,
             on_results=lambda issue_activities: IssueActivitySerializer(issue_activities, many=True).data,

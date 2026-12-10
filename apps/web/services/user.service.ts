@@ -193,6 +193,21 @@ export class UserService extends APIService {
       });
   }
 
+  async getWorkspaceActivityLogs(
+    workspaceSlug: string,
+    params: { per_page: number; cursor: string; project?: string[]; member?: string[]; start_date?: string }
+  ): Promise<IUserActivityResponse> {
+    return this.get(`/api/workspaces/${workspaceSlug}/activity-logs/`, {
+      params,
+      // Repeat the key for each value (project=a&project=b), which is how the API reads lists.
+      paramsSerializer: { indexes: null },
+    })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
   async downloadProfileActivity(
     workspaceSlug: string,
     userId: string,

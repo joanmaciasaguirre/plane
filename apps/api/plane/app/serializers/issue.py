@@ -14,6 +14,7 @@ from rest_framework import serializers
 # Module imports
 from .base import BaseSerializer, DynamicBaseSerializer
 from .asset import validate_uploaded_file
+from .issue_type import validate_project_issue_type
 from .user import UserLiteSerializer
 from .state import StateLiteSerializer
 from .project import ProjectLiteSerializer
@@ -45,6 +46,7 @@ from plane.db.models import (
     ProjectMember,
     EstimatePoint,
     IssueType,
+    ProjectIssueType,
 )
 from plane.utils.content_validator import (
     validate_html_content,
@@ -120,7 +122,7 @@ class IssueCreateSerializer(BaseSerializer):
             "deleted_at",
             "archived_at",
             "sequence_id",
-            # Written only through state_id and parent_id: the raw fields would override those aliases
+            # Written only through state_id, parent_id and type_id: the raw fields would override those aliases
             # (e.g. {"state": null} undoing the triage state the intake view forces)
             "state",
             "parent",
@@ -215,6 +217,10 @@ class IssueCreateSerializer(BaseSerializer):
         ):
             raise serializers.ValidationError("Estimate point is not valid please pass a valid estimate_point_id")
 
+        validate_project_issue_type(
+            attrs.get("type"), self.context.get("project_id"), self.instance.type_id if self.instance else None
+        )
+
         return attrs
 
     def create(self, validated_data):
@@ -224,6 +230,11 @@ class IssueCreateSerializer(BaseSerializer):
         project_id = self.context["project_id"]
         workspace_id = self.context["workspace_id"]
         default_assignee_id = self.context["default_assignee_id"]
+
+        if validated_data.get("type") is None:
+            default_type = ProjectIssueType.objects.filter(project_id=project_id, is_default=True).first()
+            validated_data["type_id"] = default_type.issue_type_id if default_type else None
+            validated_data.pop("type", None)
 
         # Create Issue
         issue = Issue.objects.create(**validated_data, project_id=project_id)

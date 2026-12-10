@@ -5,7 +5,7 @@
  */
 
 import { useState } from "react";
-import useSWR, { mutate } from "swr";
+import { useSWRConfig } from "swr";
 // plane imports
 import { useTranslation } from "@plane/i18n";
 import { Badge } from "@makeplane/propel/components/badge";
@@ -16,122 +16,132 @@ import { Icon } from "@makeplane/propel/components/icon";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { Switch } from "@makeplane/propel/components/switch";
 import { DeleteOutline, LayerStackOutline } from "@makeplane/propel/icons";
-import { setPromiseToast, setToast } from "@plane/blocks/toast";
+import { setToast } from "@plane/blocks/toast";
 import { ConfirmDialog } from "@plane/blocks/dialog";
 import { Loader } from "@plane/blocks/skeleton";
 import type { TIssueType } from "@plane/types";
 // components
 import { SettingsBoxedControlItem } from "@/components/settings/boxed-control-item";
+// hooks
+import {
+  projectIssueTypesKey,
+  useProjectIssueTypes,
+  useWorkspaceIssueTypes,
+  workspaceIssueTypesKey,
+} from "@/hooks/use-issue-types";
 // services
 import { issueTypeService } from "@/services/issue-type.service";
 
 type Props = {
   workspaceSlug: string;
   projectId: string;
-  disabled?: boolean;
+  /** Project admins choose which types the project uses. */
+  canManageProject: boolean;
+  /** Types belong to the workspace, so only its admins create and delete them. */
+  canManageWorkspace: boolean;
 };
 
-const workspaceTypesKey = (workspaceSlug: string) => `WORKSPACE_ISSUE_TYPES_${workspaceSlug}`;
-const projectTypesKey = (workspaceSlug: string, projectId: string) =>
-  `PROJECT_ISSUE_TYPES_${workspaceSlug}_${projectId}`;
+const getErrorCode = (error: unknown) =>
+  error && typeof error === "object" && "code" in error ? error.code : undefined;
 
 export function ProjectSettingsIssueTypeList(props: Props) {
-  const { workspaceSlug, projectId, disabled = false } = props;
+  const { workspaceSlug, projectId, canManageProject, canManageWorkspace } = props;
   const { t } = useTranslation();
+  const { mutate } = useSWRConfig();
   // state
+  const [isEnableDialogOpen, setIsEnableDialogOpen] = useState(false);
+  const [isEnabling, setIsEnabling] = useState(false);
   const [newName, setNewName] = useState("");
   const [newIsEpic, setNewIsEpic] = useState(false);
-  const [creating, setCreating] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
+  const [togglingTypeId, setTogglingTypeId] = useState<string | null>(null);
   const [typeToDelete, setTypeToDelete] = useState<TIssueType | null>(null);
-  const [deleting, setDeleting] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  // data
+  const { data: workspaceTypes } = useWorkspaceIssueTypes(workspaceSlug);
+  const { data: projectTypes } = useProjectIssueTypes(workspaceSlug, projectId);
 
-  const { data: workspaceTypes, isLoading } = useSWR(workspaceTypesKey(workspaceSlug), () =>
-    issueTypeService.getWorkspaceIssueTypes(workspaceSlug)
-  );
-  const { data: projectTypes } = useSWR(projectTypesKey(workspaceSlug, projectId), () =>
-    issueTypeService.getProjectIssueTypes(workspaceSlug, projectId)
-  );
+  const revalidate = () =>
+    Promise.all([
+      mutate(workspaceIssueTypesKey(workspaceSlug)),
+      mutate(projectIssueTypesKey(workspaceSlug, projectId)),
+    ]);
 
-  const revalidate = () => {
-    mutate(workspaceTypesKey(workspaceSlug));
-    mutate(projectTypesKey(workspaceSlug, projectId));
+  const showError = (message: string) => setToast({ type: "error", title: t("toast.error"), message });
+  const showSuccess = (message: string) => setToast({ type: "success", title: t("toast.success"), message });
+
+  const handleEnable = async () => {
+    setIsEnabling(true);
+    try {
+      await issueTypeService.enableIssueTypesForProject(workspaceSlug, projectId);
+      await revalidate();
+      setIsEnableDialogOpen(false);
+    } catch {
+      showError(t("common.something_went_wrong"));
+    } finally {
+      setIsEnabling(false);
+    }
   };
 
   const handleCreate = async () => {
     const name = newName.trim();
     if (!name) return;
-    setCreating(true);
+    setIsCreating(true);
     try {
-      const createdType = await issueTypeService.createWorkspaceIssueType(workspaceSlug, {
-        name,
-        is_epic: newIsEpic,
-      });
+      const createdType = await issueTypeService.createWorkspaceIssueType(workspaceSlug, { name, is_epic: newIsEpic });
       await issueTypeService.enableProjectIssueType(workspaceSlug, projectId, createdType.id);
       setNewName("");
       setNewIsEpic(false);
-      revalidate();
-      setToast({
-        type: "success",
-        title: t("common.toast.success"),
-        message: t("work_item_types.create.toast.success.message"),
-      });
-    } catch {
-      setToast({
-        type: "error",
-        title: t("common.toast.error"),
-        message: t("work_item_types.create.toast.error.message.default"),
-      });
+      showSuccess(t("work_item_types.create.toast.success.message"));
+    } catch (error) {
+      showError(
+        getErrorCode(error) === "WORK_ITEM_TYPE_NAME_ALREADY_EXISTS"
+          ? t("work_item_types.create.toast.error.message.conflict", { name })
+          : t("work_item_types.create.toast.error.message.default")
+      );
     } finally {
-      setCreating(false);
+      await revalidate();
+      setIsCreating(false);
     }
   };
 
-  const handleToggleEnabled = (issueType: TIssueType, enabled: boolean) => {
-    const projectIssueType = projectTypes?.find((pit) => pit.issue_type === issueType.id);
-    const promise = enabled
-      ? issueTypeService.enableProjectIssueType(workspaceSlug, projectId, issueType.id)
-      : projectIssueType
-        ? issueTypeService.disableProjectIssueType(workspaceSlug, projectId, projectIssueType.id)
-        : Promise.resolve();
-    const action = enabled ? t("common.actions.enable") : t("common.actions.disable");
-
-    setPromiseToast(promise.then(revalidate), {
-      loading: t("work_item_types.enable_disable.toast.loading", { action, name: issueType.name }),
-      success: {
-        title: t("common.toast.success"),
-        message: () => t("work_item_types.enable_disable.toast.success.message", { action, name: issueType.name }),
-      },
-      error: {
-        title: t("common.toast.error"),
-        message: () => t("work_item_types.enable_disable.toast.error.message", { action }),
-      },
-    });
+  const handleToggle = async (issueType: TIssueType) => {
+    const projectType = projectTypes?.find((item) => item.issue_type === issueType.id);
+    setTogglingTypeId(issueType.id);
+    try {
+      if (projectType) await issueTypeService.disableProjectIssueType(workspaceSlug, projectId, projectType.id);
+      else await issueTypeService.enableProjectIssueType(workspaceSlug, projectId, issueType.id);
+      showSuccess(t("work_item_types.update.toast.success.message", { name: issueType.name }));
+    } catch {
+      showError(t("work_item_types.update.toast.error.message.default"));
+    } finally {
+      await revalidate();
+      setTogglingTypeId(null);
+    }
   };
 
-  const handleConfirmDelete = async () => {
+  const handleDelete = async () => {
     if (!typeToDelete) return;
-    setDeleting(true);
+    setIsDeleting(true);
     try {
       await issueTypeService.deleteWorkspaceIssueType(workspaceSlug, typeToDelete.id);
-      revalidate();
-      setTypeToDelete(null);
-      setToast({
-        type: "success",
-        title: t("common.toast.success"),
-        message: t("work_item_types.settings.item_delete_confirmation.toast.success.message"),
-      });
-    } catch {
-      setToast({
-        type: "error",
-        title: t("common.toast.error"),
-        message: t("work_item_types.settings.item_delete_confirmation.toast.error.message"),
-      });
+      showSuccess(t("work_item_types.settings.item_delete_confirmation.toast.success.message"));
+    } catch (error) {
+      showError(
+        getErrorCode(error) === "WORK_ITEM_TYPE_HAS_WORK_ITEMS"
+          ? t(
+              "work_item_types.settings.item_delete_confirmation.errors.cannot_delete_work_item_type_with_associated_work_items"
+            )
+          : t("work_item_types.settings.item_delete_confirmation.toast.error.message")
+      );
     } finally {
-      setDeleting(false);
+      await revalidate();
+      setIsDeleting(false);
+      setTypeToDelete(null);
     }
   };
 
-  if (isLoading) {
+  if (!workspaceTypes || !projectTypes) {
     return (
       <Loader className="flex flex-col gap-3">
         <Loader.Item height="64px" width="100%" />
@@ -140,58 +150,105 @@ export function ProjectSettingsIssueTypeList(props: Props) {
     );
   }
 
+  if (projectTypes.length === 0) {
+    return (
+      <>
+        <SettingsBoxedControlItem
+          icon={<Icon icon={LayerStackOutline} />}
+          title={t("work_item_types.empty_state.enable.title")}
+          description={t("work_item_types.settings.types.description")}
+          control={
+            <Button
+              variant="primary"
+              size="md"
+              stretch="auto"
+              disabled={!canManageProject}
+              onClick={() => setIsEnableDialogOpen(true)}
+              label={t("work_item_types.empty_state.enable.primary_button.text")}
+            />
+          }
+        />
+        <ConfirmDialog
+          variant="primary"
+          isOpen={isEnableDialogOpen}
+          handleClose={() => setIsEnableDialogOpen(false)}
+          handleSubmit={handleEnable}
+          isSubmitting={isEnabling}
+          title={t("work_item_types.empty_state.enable.confirmation.title")}
+          content={t("work_item_types.empty_state.enable.confirmation.description")}
+          primaryButtonText={{
+            default: t("work_item_types.empty_state.enable.confirmation.button.default"),
+            loading: t("work_item_types.empty_state.enable.confirmation.button.loading"),
+          }}
+        />
+      </>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-4">
-      {!disabled && (
-        <div className="flex items-end gap-2 rounded-lg border border-subtle bg-layer-2 p-4">
-          <InputField
-            size="lg"
-            orientation="vertical"
-            label={t("work_item_types.create_update.form.name.placeholder")}
-            value={newName}
-            onChange={(e) => setNewName(e.target.value)}
-            placeholder={t("work_item_types.create_update.form.name.placeholder")}
-          />
+      {canManageProject && canManageWorkspace && (
+        <form
+          className="flex flex-wrap items-end gap-4 rounded-lg border border-subtle bg-layer-2 p-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void handleCreate();
+          }}
+        >
+          <div className="min-w-60 grow">
+            <InputField
+              size="lg"
+              orientation="vertical"
+              label={t("work_item_types.create.title")}
+              value={newName}
+              maxLength={255}
+              onChange={(event) => setNewName(event.target.value)}
+              placeholder={t("work_item_types.create_update.form.name.placeholder")}
+            />
+          </div>
           <label className="mb-2 flex items-center gap-2 text-body-sm-regular text-secondary">
             <Checkbox checked={newIsEpic} onCheckedChange={(checked) => setNewIsEpic(checked === true)} />
             {t("work_item_types.create_update.form.is_epic.label")}
           </label>
           <Button
+            type="submit"
             variant="primary"
             size="md"
             stretch="auto"
-            disabled={!newName.trim() || creating}
-            onClick={handleCreate}
+            disabled={!newName.trim()}
+            loading={isCreating}
             label={t("work_item_types.create.button")}
           />
-        </div>
+        </form>
       )}
 
-      {(workspaceTypes ?? []).map((issueType) => {
-        const projectIssueType = projectTypes?.find((pit) => pit.issue_type === issueType.id);
-        const enabled = Boolean(projectIssueType);
+      {workspaceTypes.map((issueType) => {
+        const projectType = projectTypes.find((item) => item.issue_type === issueType.id);
+        const isProjectDefault = !!projectType?.is_default;
         return (
           <SettingsBoxedControlItem
             key={issueType.id}
             icon={<Icon icon={LayerStackOutline} />}
             title={issueType.name}
             titleAccessory={
-              <div className="flex items-center gap-1.5">
-                {issueType.is_epic && <Badge variant="neutral" size="xs" label={t("common.epic")} />}
-                {issueType.is_default && <Badge variant="brand" size="xs" label={t("common.default")} />}
-              </div>
+              issueType.is_epic || isProjectDefault ? (
+                <div className="flex items-center gap-1.5">
+                  {issueType.is_epic && <Badge variant="neutral" size="xs" label={t("common.epic")} />}
+                  {isProjectDefault && <Badge variant="brand" size="xs" label={t("common.default")} />}
+                </div>
+              ) : undefined
             }
             description={issueType.description || undefined}
             control={
               <div className="flex items-center gap-3">
                 <Switch
                   size="sm"
-                  checked={enabled}
-                  onCheckedChange={(checked) => handleToggleEnabled(issueType, checked)}
-                  disabled={disabled || issueType.is_default}
-                  aria-label={enabled ? t("common.actions.disable") : t("common.actions.enable")}
+                  checked={!!projectType}
+                  onCheckedChange={() => void handleToggle(issueType)}
+                  disabled={!canManageProject || isProjectDefault || togglingTypeId === issueType.id}
+                  aria-label={issueType.name}
                 />
-                {!issueType.is_default && !disabled && (
+                {canManageWorkspace && !issueType.is_default && !isProjectDefault && (
                   <IconButton
                     type="button"
                     variant="ghost"
@@ -210,10 +267,10 @@ export function ProjectSettingsIssueTypeList(props: Props) {
       <ConfirmDialog
         isOpen={!!typeToDelete}
         handleClose={() => setTypeToDelete(null)}
-        handleSubmit={handleConfirmDelete}
-        isSubmitting={deleting}
+        handleSubmit={handleDelete}
+        isSubmitting={isDeleting}
         title={t("work_item_types.settings.item_delete_confirmation.title")}
-        content={<>{t("work_item_types.settings.item_delete_confirmation.description")}</>}
+        content={t("work_item_types.settings.item_delete_confirmation.description")}
       />
     </div>
   );

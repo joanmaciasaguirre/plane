@@ -10,6 +10,7 @@ from rest_framework import serializers
 
 # Module imports
 from .base import BaseSerializer
+from .issue_type import validate_project_issue_type
 from plane.db.models import (
     User,
     Issue,
@@ -24,6 +25,7 @@ from plane.db.models import (
     Cycle,
     Module,
     EstimatePoint,
+    IssueType,
 )
 from plane.utils.content_validator import (
     validate_html_content,
@@ -39,6 +41,9 @@ class DraftIssueCreateSerializer(BaseSerializer):
     )
     parent_id = serializers.PrimaryKeyRelatedField(
         source="parent", queryset=Issue.objects.all(), required=False, allow_null=True
+    )
+    type_id = serializers.PrimaryKeyRelatedField(
+        source="type", queryset=IssueType.objects.all(), required=False, allow_null=True
     )
     label_ids = serializers.ListField(
         child=serializers.PrimaryKeyRelatedField(queryset=Label.objects.all()),
@@ -62,6 +67,8 @@ class DraftIssueCreateSerializer(BaseSerializer):
             "updated_by",
             "created_at",
             "updated_at",
+            # Written only through type_id, which checks that the project uses the type.
+            "type",
         ]
 
     def to_representation(self, instance):
@@ -140,6 +147,10 @@ class DraftIssueCreateSerializer(BaseSerializer):
             ).exists()
         ):
             raise serializers.ValidationError("Estimate point is not valid please pass a valid estimate_point_id")
+
+        validate_project_issue_type(
+            attrs.get("type"), self.context.get("project_id"), self.instance.type_id if self.instance else None
+        )
 
         # Cycle and modules must belong to the draft's own project
         if self.instance:

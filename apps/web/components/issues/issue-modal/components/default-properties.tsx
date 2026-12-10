@@ -113,10 +113,12 @@ export const IssueDefaultProperties = observer(function IssueDefaultProperties(p
           render={({ field: { value, onChange } }) => (
             <TypeSelect
               testId="create-work-item-type-select"
+              workspaceSlug={workspaceSlug}
               projectId={projectId}
               value={value}
+              showDefault={!id}
               onChange={(typeId) => {
-                onChange(typeId || null);
+                onChange(typeId);
                 handleFormChange();
               }}
               variant="pill-md"

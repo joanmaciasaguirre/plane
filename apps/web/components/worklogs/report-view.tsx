@@ -123,10 +123,10 @@ export const WorklogReportView = observer(function WorklogReportView(props: Prop
         provider: "csv",
         project: projectId ? [projectId] : [],
       });
-      setToast({ type: "success", title: t("common.toast.success"), message: t("worklog.report.export_success") });
+      setToast({ type: "success", title: t("toast.success"), message: t("worklog.report.export_success") });
       void mutate(worklogExportsSWRKey(workspaceSlug, "5:0:0", 5));
     } catch (_error) {
-      setToast({ type: "error", title: t("common.toast.error"), message: t("common.something_went_wrong") });
+      setToast({ type: "error", title: t("toast.error"), message: t("common.something_went_wrong") });
     } finally {
       setExporting(false);
     }

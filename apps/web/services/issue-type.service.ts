@@ -59,6 +59,15 @@ export class IssueTypeService extends APIService {
       });
   }
 
+  /** Turns work item types on for the project, which then uses the workspace's default type. */
+  async enableIssueTypesForProject(workspaceSlug: string, projectId: string): Promise<TProjectIssueType[]> {
+    return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/issue-types/enable/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
   async enableProjectIssueType(
     workspaceSlug: string,
     projectId: string,

@@ -30,6 +30,7 @@ import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
 import { useProject } from "@/hooks/store/use-project";
+import { useProjectIssueTypes } from "@/hooks/use-issue-types";
 // local imports
 import { IssueCycleSelect } from "./cycle-select";
 import { IssueLabel } from "./label";
@@ -66,6 +67,7 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
     issue: { getIssueById },
   } = useIssueDetail();
   const { getUserDetails } = useMember();
+  const { data: projectIssueTypes } = useProjectIssueTypes(workspaceSlug, projectId);
   // derived values
   const issue = getIssueById(issueId);
   if (!issue) return null;
@@ -113,20 +115,21 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
 
       <div className={cn("flex flex-col gap-5", { "opacity-60": disabled })}>
         <IssueDetailSidebarGroup label={t("common.details")}>
-          <SidebarPropertyListItem icon={LayerStackOutline} label={t("work_item_types.label")}>
-            <TypeSelect
-              value={issue.type_id}
-              onChange={(val: string) =>
-                issueOperations.update(workspaceSlug, projectId, issueId, { type_id: val || null })
-              }
-              projectId={projectId}
-              disabled={disabled}
-              variant="select-ghost-md"
-              className="h-8"
-              placeholder={t("common.none")}
-              tooltip
-            />
-          </SidebarPropertyListItem>
+          {!!projectIssueTypes?.length && (
+            <SidebarPropertyListItem icon={LayerStackOutline} label={t("work_item_types.label")}>
+              <TypeSelect
+                workspaceSlug={workspaceSlug}
+                projectId={projectId}
+                value={issue.type_id}
+                onChange={(typeId) => issueOperations.update(workspaceSlug, projectId, issueId, { type_id: typeId })}
+                disabled={disabled}
+                variant="select-ghost-md"
+                className="h-8"
+                placeholder={t("common.none")}
+                tooltip
+              />
+            </SidebarPropertyListItem>
+          )}
 
           <SidebarPropertyListItem icon={ParentOutline} label={t("common.parent")}>
             <IssueParentSelectRoot

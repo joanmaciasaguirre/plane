@@ -34,7 +34,7 @@ export const useWorklogOperations = (workspaceSlug: string, projectId: string, i
             description: data.description,
           } as Partial<TIssueWorklog>);
         } catch (_error) {
-          setToast({ type: "error", title: t("common.toast.error"), message: t("worklog.error.log_failed") });
+          setToast({ type: "error", title: t("toast.error"), message: t("worklog.error.log_failed") });
           throw _error;
         }
       },
@@ -43,7 +43,7 @@ export const useWorklogOperations = (workspaceSlug: string, projectId: string, i
           if (!workspaceSlug || !projectId || !issueId) throw new Error("Missing required fields");
           await removeWorklog(workspaceSlug, projectId, issueId, worklogId);
         } catch (_error) {
-          setToast({ type: "error", title: t("common.toast.error"), message: t("worklog.error.remove_failed") });
+          setToast({ type: "error", title: t("toast.error"), message: t("worklog.error.remove_failed") });
         }
       },
     }),

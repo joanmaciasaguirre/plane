@@ -5,55 +5,50 @@
  */
 
 import { useCallback, useMemo } from "react";
-import { useParams } from "next/navigation";
-import useSWR from "swr";
 // plane imports
 import { TypeSelect as TypeSelectBlock } from "@plane/blocks/property-select";
 import type { TypeOption } from "@plane/blocks/property-select";
 import type { SelectPaginationParams, SelectTooltip, SelectTooltipOverride, SelectVariant } from "@plane/blocks/select";
 import { useTranslation } from "@plane/i18n";
-import type { TPaginatedResponse, TProjectIssueType } from "@plane/types";
-// services
-import { issueTypeService } from "@/services/issue-type.service";
+import type { TIssueType, TPaginatedResponse } from "@plane/types";
+// hooks
+import { useProjectIssueTypes, useWorkspaceIssueTypes } from "@/hooks/use-issue-types";
 
 type TypeSelectWebProps = {
+  workspaceSlug: string;
   /** Project whose enabled work item types are offered. */
-  projectId: string | undefined;
+  projectId: string;
   /** Current work item type id (`null` / `undefined` when none). */
   value: string | null | undefined;
   /** Emits the next work item type id. */
   onChange: (typeId: string) => void;
   variant: SelectVariant;
+  /** Show the project's default type while there is no value, as it is what a new work item gets. */
+  showDefault?: boolean;
   disabled?: boolean;
   placeholder?: string;
-  onClose?: () => void;
   className?: string;
   tooltip?: SelectTooltip;
   testId?: string;
   tabIndex?: number;
 };
 
-const toOption = (projectIssueType: TProjectIssueType): TypeOption => ({
-  id: projectIssueType.issue_type,
-  name: projectIssueType.issue_type_detail?.name ?? "",
-  isEpic: projectIssueType.issue_type_detail?.is_epic,
-});
+const toOption = (issueType: TIssueType): TypeOption => ({ id: issueType.id, name: issueType.name });
 
-/**
- * Web binding for the presentational `TypeSelect` block. Resolves the project's enabled work item
- * types from `workspaces/:slug/projects/:projectId/issue-types/` (fetched once per project via SWR,
- * lazily - like the other property selects in this modal) and maps the selected id to a `TypeOption`.
- */
+/** Web binding for the presentational `TypeSelect` block. Renders nothing in a project without work item types. */
 export function TypeSelect(props: TypeSelectWebProps) {
-  const { projectId, value, onChange, variant, disabled, placeholder, onClose, className, tooltip, testId, tabIndex } =
-    props;
+  const { workspaceSlug, projectId, value, showDefault = false, placeholder, tooltip, ...rest } = props;
   const { t } = useTranslation();
-  const { workspaceSlug } = useParams();
 
-  const { data: projectIssueTypes } = useSWR(
-    workspaceSlug && projectId ? `PROJECT_ISSUE_TYPES_${workspaceSlug}_${projectId}` : null,
-    workspaceSlug && projectId ? () => issueTypeService.getProjectIssueTypes(workspaceSlug.toString(), projectId) : null
+  const { data: projectIssueTypes } = useProjectIssueTypes(workspaceSlug, projectId);
+  const projectIssueType = projectIssueTypes?.find((item) =>
+    value ? item.issue_type === value : showDefault && item.is_default
   );
+  // A work item keeps its type after the project stops using it, so that name comes from the workspace.
+  const isTypeOutsideProject = !!value && !!projectIssueTypes && !projectIssueType;
+  const { data: workspaceIssueTypes } = useWorkspaceIssueTypes(isTypeOutsideProject ? workspaceSlug : undefined);
+  const selectedType =
+    projectIssueType?.issue_type_detail ?? workspaceIssueTypes?.find((issueType) => issueType.id === value);
 
   const resolvedTooltip = useMemo<SelectTooltipOverride | undefined>(() => {
     if (!tooltip) return undefined;
@@ -68,33 +63,24 @@ export function TypeSelect(props: TypeSelectWebProps) {
     async ({ search }: SelectPaginationParams): Promise<TPaginatedResponse<TypeOption[]>> => {
       const query = search?.trim().toLowerCase();
       const results = (projectIssueTypes ?? [])
-        .filter((pit) => pit.issue_type_detail?.is_active)
-        .map(toOption)
+        .filter((item) => item.issue_type_detail.is_active)
+        .map((item) => toOption(item.issue_type_detail))
         .filter((option) => !query || option.name.toLowerCase().includes(query));
       return { results, next_page_results: false };
     },
     [projectIssueTypes]
   );
 
-  const selected = useMemo(() => {
-    if (!value || !projectIssueTypes) return null;
-    const match = projectIssueTypes.find((pit) => pit.issue_type === value);
-    return match ? toOption(match) : null;
-  }, [value, projectIssueTypes]);
+  if (!projectIssueTypes?.length) return null;
 
   return (
     <TypeSelectBlock
       getValues={getValues}
-      value={selected}
-      onChange={onChange}
-      variant={variant}
-      disabled={disabled}
+      value={selectedType ? toOption(selectedType) : null}
       placeholder={placeholder ?? t("work_item_types.label")}
-      onClose={onClose}
-      className={className}
+      searchPlaceholder={t("common.search.label")}
       tooltip={resolvedTooltip}
-      testId={testId}
-      tabIndex={tabIndex}
+      {...rest}
     />
   );
 }

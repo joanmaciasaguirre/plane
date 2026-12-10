@@ -4,7 +4,7 @@
 
 from django.urls import path
 
-from plane.app.views import IssueTypeViewSet, ProjectIssueTypeViewSet
+from plane.app.views import IssueTypeViewSet, ProjectIssueTypeEnableEndpoint, ProjectIssueTypeViewSet
 
 urlpatterns = [
     path(
@@ -21,6 +21,11 @@ urlpatterns = [
         "workspaces/<str:slug>/projects/<uuid:project_id>/issue-types/",
         ProjectIssueTypeViewSet.as_view({"get": "list", "post": "create"}),
         name="project-issue-types",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/issue-types/enable/",
+        ProjectIssueTypeEnableEndpoint.as_view(),
+        name="project-issue-types-enable",
     ),
     path(
         "workspaces/<str:slug>/projects/<uuid:project_id>/issue-types/<uuid:pk>/",
