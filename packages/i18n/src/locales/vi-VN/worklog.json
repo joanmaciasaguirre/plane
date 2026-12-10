@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "Nhật ký thời gian",
+    "add": "Ghi nhận thời gian",
+    "hours": "Giờ",
+    "minutes": "Phút",
+    "date": "Ngày",
+    "description": "Mô tả",
+    "description_placeholder": "Bạn đã làm việc gì?",
+    "log_time": "Ghi nhận thời gian",
+    "empty_state": "Chưa có thời gian được ghi nhận.",
+    "logged": "đã ghi nhận",
+    "on": "vào",
+    "error": {
+      "hours_required": "Nhập ít nhất vài phút.",
+      "hours_too_large": "Một mục không thể vượt quá 24 giờ.",
+      "date_required": "Chọn ngày cho mục này.",
+      "log_failed": "Không thể ghi nhận mục thời gian.",
+      "remove_failed": "Không thể xóa mục thời gian."
+    },
+    "report": {
+      "label": "Báo cáo thời gian",
+      "group_by": "Nhóm theo",
+      "group_by_user": "Theo thành viên",
+      "group_by_day": "Theo ngày",
+      "group_by_issue": "Theo mục công việc",
+      "total_hours": "Tổng số giờ",
+      "export": "Xuất",
+      "export_success": "Khi quá trình xuất hoàn tất, bạn có thể tải xuống",
+      "no_data": "Không có thời gian được ghi nhận trong khoảng thời gian này.",
+      "duration": "Khoảng thời gian",
+      "duration_all": "Toàn bộ thời gian",
+      "duration_7": "7 ngày qua",
+      "duration_30": "30 ngày qua",
+      "duration_90": "90 ngày qua",
+      "column_member": "Thành viên",
+      "column_day": "Ngày",
+      "column_issue": "Mục công việc",
+      "previous_exports": "Các lần xuất trước"
+    }
+  }
+}

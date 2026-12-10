@@ -154,6 +154,7 @@ from .issue.subscriber import IssueSubscriberViewSet
 
 from .issue.version import IssueVersionEndpoint, WorkItemDescriptionVersionEndpoint
 from .issue.worklog import IssueWorklogViewSet
+from .worklog.report import ProjectWorklogReportEndpoint, WorkspaceWorklogReportEndpoint
 
 from .module.base import (
     ModuleViewSet,
@@ -226,6 +227,7 @@ from .notification.base import (
 )
 
 from .exporter.base import ExportIssuesEndpoint
+from .exporter.worklog import ExportWorklogsEndpoint
 
 
 from .webhook.base import (

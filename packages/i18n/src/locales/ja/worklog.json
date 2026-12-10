@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "作業ログ",
+    "add": "時間を記録",
+    "hours": "時間",
+    "minutes": "分",
+    "date": "日付",
+    "description": "説明",
+    "description_placeholder": "何の作業をしましたか？",
+    "log_time": "時間を記録",
+    "empty_state": "まだ記録された時間はありません。",
+    "logged": "が記録しました",
+    "on": "に",
+    "error": {
+      "hours_required": "数分以上を入力してください。",
+      "hours_too_large": "1件の記録は24時間を超えることはできません。",
+      "date_required": "この記録の日付を選択してください。",
+      "log_failed": "時間の記録を登録できませんでした。",
+      "remove_failed": "時間の記録を削除できませんでした。"
+    },
+    "report": {
+      "label": "時間レポート",
+      "group_by": "グループ化",
+      "group_by_user": "メンバー別",
+      "group_by_day": "日別",
+      "group_by_issue": "作業項目別",
+      "total_hours": "合計時間",
+      "export": "エクスポート",
+      "export_success": "エクスポートの準備が完了すると、ダウンロードできるようになります",
+      "no_data": "この期間に記録された時間はありません。",
+      "duration": "期間",
+      "duration_all": "すべての期間",
+      "duration_7": "過去7日間",
+      "duration_30": "過去30日間",
+      "duration_90": "過去90日間",
+      "column_member": "メンバー",
+      "column_day": "日",
+      "column_issue": "作業項目",
+      "previous_exports": "以前のエクスポート"
+    }
+  }
+}

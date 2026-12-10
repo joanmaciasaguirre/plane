@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "Jurnale de timp",
+    "add": "Înregistrați timp",
+    "hours": "Ore",
+    "minutes": "Minute",
+    "date": "Data",
+    "description": "Descriere",
+    "description_placeholder": "La ce ați lucrat?",
+    "log_time": "Înregistrați timp",
+    "empty_state": "Niciun timp înregistrat încă.",
+    "logged": "a înregistrat",
+    "on": "pe",
+    "error": {
+      "hours_required": "Introduceți cel puțin câteva minute.",
+      "hours_too_large": "O singură înregistrare nu poate depăși 24 de ore.",
+      "date_required": "Alegeți o dată pentru această înregistrare.",
+      "log_failed": "Înregistrarea de timp nu a putut fi salvată.",
+      "remove_failed": "Înregistrarea de timp nu a putut fi eliminată."
+    },
+    "report": {
+      "label": "Rapoarte de timp",
+      "group_by": "Grupează după",
+      "group_by_user": "După membru",
+      "group_by_day": "După zi",
+      "group_by_issue": "După element de lucru",
+      "total_hours": "Total ore",
+      "export": "Exportă",
+      "export_success": "Odată ce exportul este pregătit, îl veți putea descărca",
+      "no_data": "Niciun timp înregistrat în această perioadă.",
+      "duration": "Interval de timp",
+      "duration_all": "Tot timpul",
+      "duration_7": "Ultimele 7 zile",
+      "duration_30": "Ultimele 30 de zile",
+      "duration_90": "Ultimele 90 de zile",
+      "column_member": "Membru",
+      "column_day": "Zi",
+      "column_issue": "Element de lucru",
+      "previous_exports": "Exporturi anterioare"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "Log waktu",
+    "add": "Catat waktu",
+    "hours": "Jam",
+    "minutes": "Menit",
+    "date": "Tanggal",
+    "description": "Deskripsi",
+    "description_placeholder": "Apa yang Anda kerjakan?",
+    "log_time": "Catat waktu",
+    "empty_state": "Belum ada waktu yang dicatat.",
+    "logged": "mencatat",
+    "on": "pada",
+    "error": {
+      "hours_required": "Masukkan setidaknya beberapa menit.",
+      "hours_too_large": "Satu entri tidak boleh lebih dari 24 jam.",
+      "date_required": "Pilih tanggal untuk entri ini.",
+      "log_failed": "Entri waktu tidak dapat dicatat.",
+      "remove_failed": "Entri waktu tidak dapat dihapus."
+    },
+    "report": {
+      "label": "Laporan waktu",
+      "group_by": "Kelompokkan berdasarkan",
+      "group_by_user": "Berdasarkan anggota",
+      "group_by_day": "Berdasarkan hari",
+      "group_by_issue": "Berdasarkan item kerja",
+      "total_hours": "Total jam",
+      "export": "Ekspor",
+      "export_success": "Setelah ekspor siap, Anda dapat mengunduhnya",
+      "no_data": "Tidak ada waktu yang dicatat dalam periode ini.",
+      "duration": "Rentang tanggal",
+      "duration_all": "Sepanjang waktu",
+      "duration_7": "7 hari terakhir",
+      "duration_30": "30 hari terakhir",
+      "duration_90": "90 hari terakhir",
+      "column_member": "Anggota",
+      "column_day": "Hari",
+      "column_issue": "Item kerja",
+      "previous_exports": "Ekspor sebelumnya"
+    }
+  }
+}

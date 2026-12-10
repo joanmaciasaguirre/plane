@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "Suivi du temps",
+    "add": "Déclarer du temps",
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "date": "Date",
+    "description": "Description",
+    "description_placeholder": "Sur quoi avez-vous travaillé ?",
+    "log_time": "Déclarer du temps",
+    "empty_state": "Aucun temps déclaré pour le moment.",
+    "logged": "a déclaré",
+    "on": "le",
+    "error": {
+      "hours_required": "Saisissez au moins quelques minutes.",
+      "hours_too_large": "Une seule entrée ne peut pas dépasser 24 heures.",
+      "date_required": "Choisissez une date pour cette entrée.",
+      "log_failed": "L'entrée de temps n'a pas pu être enregistrée.",
+      "remove_failed": "L'entrée de temps n'a pas pu être supprimée."
+    },
+    "report": {
+      "label": "Rapports de temps",
+      "group_by": "Regrouper par",
+      "group_by_user": "Par membre",
+      "group_by_day": "Par jour",
+      "group_by_issue": "Par élément de travail",
+      "total_hours": "Heures totales",
+      "export": "Exporter",
+      "export_success": "Une fois l'export prêt, vous pourrez le télécharger",
+      "no_data": "Aucun temps déclaré pour cette période.",
+      "duration": "Période",
+      "duration_all": "Toute la période",
+      "duration_7": "7 derniers jours",
+      "duration_30": "30 derniers jours",
+      "duration_90": "90 derniers jours",
+      "column_member": "Membre",
+      "column_day": "Jour",
+      "column_issue": "Élément de travail",
+      "previous_exports": "Exports précédents"
+    }
+  }
+}

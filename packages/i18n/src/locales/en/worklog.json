@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "Worklogs",
+    "add": "Log time",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "date": "Date",
+    "description": "Description",
+    "description_placeholder": "What did you work on?",
+    "log_time": "Log time",
+    "empty_state": "No time logged yet.",
+    "logged": "logged",
+    "on": "on",
+    "error": {
+      "hours_required": "Enter at least a few minutes.",
+      "hours_too_large": "A single entry cannot exceed 24 hours.",
+      "date_required": "Pick a date for this entry.",
+      "log_failed": "The time entry could not be logged.",
+      "remove_failed": "The time entry could not be removed."
+    },
+    "report": {
+      "label": "Time reports",
+      "group_by": "Group by",
+      "group_by_user": "By member",
+      "group_by_day": "By day",
+      "group_by_issue": "By work item",
+      "total_hours": "Total hours",
+      "export": "Export",
+      "export_success": "Once the export is ready you will be able to download it",
+      "no_data": "No time logged in this period.",
+      "duration": "Date range",
+      "duration_all": "All time",
+      "duration_7": "Last 7 days",
+      "duration_30": "Last 30 days",
+      "duration_90": "Last 90 days",
+      "column_member": "Member",
+      "column_day": "Day",
+      "column_issue": "Work item",
+      "previous_exports": "Previous exports"
+    }
+  }
+}

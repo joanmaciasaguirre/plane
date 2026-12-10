@@ -72,6 +72,11 @@ export const coreRoutes: RouteConfigEntry[] = [
           route(":workspaceSlug/analytics/:tabId", "./(all)/[workspaceSlug]/(projects)/analytics/[tabId]/page.tsx"),
         ]),
 
+        // Time Reports
+        layout("./(all)/[workspaceSlug]/(projects)/time-reports/layout.tsx", [
+          route(":workspaceSlug/time-reports", "./(all)/[workspaceSlug]/(projects)/time-reports/page.tsx"),
+        ]),
+
         // Browse
         layout("./(all)/[workspaceSlug]/(projects)/browse/[workItem]/layout.tsx", [
           route(":workspaceSlug/browse/:workItem", "./(all)/[workspaceSlug]/(projects)/browse/[workItem]/page.tsx"),
@@ -159,6 +164,14 @@ export const coreRoutes: RouteConfigEntry[] = [
             route(
               ":workspaceSlug/projects/:projectId/cycles",
               "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/cycles/(list)/page.tsx"
+            ),
+          ]),
+
+          // Worklogs
+          layout("./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/worklogs/(list)/layout.tsx", [
+            route(
+              ":workspaceSlug/projects/:projectId/worklogs",
+              "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/worklogs/(list)/page.tsx"
             ),
           ]),
 

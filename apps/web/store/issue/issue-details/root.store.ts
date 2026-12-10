@@ -15,6 +15,7 @@ import type {
   TIssueReaction,
   TIssueRelationTypes,
   TIssueServiceType,
+  TIssueWorklog,
   TWorkItemWidgets,
 } from "@plane/types";
 // plane web store
@@ -27,6 +28,8 @@ import { IssueCommentStore } from "./comment.store";
 import type { IIssueCommentStore, IIssueCommentStoreActions, TCommentLoader } from "./comment.store";
 import { IssueCommentReactionStore } from "./comment_reaction.store";
 import type { IIssueCommentReactionStore, IIssueCommentReactionStoreActions } from "./comment_reaction.store";
+import { IssueWorklogStore } from "./worklog.store";
+import type { IIssueWorklogStore, IIssueWorklogStoreActions } from "./worklog.store";
 import { IssueStore } from "./issue.store";
 import type { IIssueStore, IIssueStoreActions } from "./issue.store";
 import { IssueLinkStore } from "./link.store";
@@ -71,7 +74,8 @@ export interface IIssueDetail
     IIssueRelationStoreActions,
     IIssueActivityStoreActions,
     IIssueCommentStoreActions,
-    IIssueCommentReactionStoreActions {
+    IIssueCommentReactionStoreActions,
+    IIssueWorklogStoreActions {
   // observables
   peekIssue: TPeekIssue | undefined;
   relationKey: TIssueRelationTypes | null;
@@ -116,6 +120,7 @@ export interface IIssueDetail
   activity: IIssueActivityStore;
   comment: IIssueCommentStore;
   commentReaction: IIssueCommentReactionStore;
+  worklog: IIssueWorklogStore;
   subIssues: IIssueSubIssuesStore;
   link: IIssueLinkStore;
   subscription: IIssueSubscriptionStore;
@@ -163,6 +168,7 @@ export class IssueDetail implements IIssueDetail {
   activity: IIssueActivityStore;
   comment: IIssueCommentStore;
   commentReaction: IIssueCommentReactionStore;
+  worklog: IIssueWorklogStore;
 
   constructor(rootStore: IIssueRootStore, serviceType: TIssueServiceType) {
     makeObservable(this, {
@@ -211,6 +217,7 @@ export class IssueDetail implements IIssueDetail {
     this.activity = new IssueActivityStore(rootStore.rootStore, serviceType);
     this.comment = new IssueCommentStore(this, serviceType);
     this.commentReaction = new IssueCommentReactionStore(this);
+    this.worklog = new IssueWorklogStore(this);
     this.subIssues = new IssueSubIssuesStore(this, serviceType);
     this.link = new IssueLinkStore(this, serviceType);
     this.subscription = new IssueSubscriptionStore(this, serviceType);
@@ -255,8 +262,8 @@ export class IssueDetail implements IIssueDetail {
     this.openWidgets = state;
     if (this.lastWidgetAction) this.lastWidgetAction = null;
   };
-  setLastWidgetAction = (action: TWorkItemWidgets) => {
-    this.openWidgets = [action];
+  setLastWidgetAction = (widgetAction: TWorkItemWidgets) => {
+    this.openWidgets = [widgetAction];
   };
   toggleOpenWidget = (state: TWorkItemWidgets) => {
     if (this.openWidgets && this.openWidgets.includes(state))
@@ -398,6 +405,21 @@ export class IssueDetail implements IIssueDetail {
   ) => this.comment.updateComment(workspaceSlug, projectId, issueId, commentId, data);
   removeComment = async (workspaceSlug: string, projectId: string, issueId: string, commentId: string) =>
     this.comment.removeComment(workspaceSlug, projectId, issueId, commentId);
+
+  // worklog
+  fetchWorklogs = async (workspaceSlug: string, projectId: string, issueId: string) =>
+    this.worklog.fetchWorklogs(workspaceSlug, projectId, issueId);
+  createWorklog = async (workspaceSlug: string, projectId: string, issueId: string, data: Partial<TIssueWorklog>) =>
+    this.worklog.createWorklog(workspaceSlug, projectId, issueId, data);
+  updateWorklog = async (
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    worklogId: string,
+    data: Partial<TIssueWorklog>
+  ) => this.worklog.updateWorklog(workspaceSlug, projectId, issueId, worklogId, data);
+  removeWorklog = async (workspaceSlug: string, projectId: string, issueId: string, worklogId: string) =>
+    this.worklog.removeWorklog(workspaceSlug, projectId, issueId, worklogId);
 
   // comment reaction
   fetchCommentReactions = async (workspaceSlug: string, projectId: string, commentId: string) =>

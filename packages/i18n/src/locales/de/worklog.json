@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "Arbeitsprotokolle",
+    "add": "Zeit erfassen",
+    "hours": "Stunden",
+    "minutes": "Minuten",
+    "date": "Datum",
+    "description": "Beschreibung",
+    "description_placeholder": "Woran haben Sie gearbeitet?",
+    "log_time": "Zeit erfassen",
+    "empty_state": "Noch keine Zeit erfasst.",
+    "logged": "erfasst",
+    "on": "am",
+    "error": {
+      "hours_required": "Geben Sie mindestens ein paar Minuten ein.",
+      "hours_too_large": "Ein einzelner Eintrag darf 24 Stunden nicht überschreiten.",
+      "date_required": "Wählen Sie ein Datum für diesen Eintrag.",
+      "log_failed": "Der Zeiteintrag konnte nicht erfasst werden.",
+      "remove_failed": "Der Zeiteintrag konnte nicht entfernt werden."
+    },
+    "report": {
+      "label": "Zeitberichte",
+      "group_by": "Gruppieren nach",
+      "group_by_user": "Nach Mitglied",
+      "group_by_day": "Nach Tag",
+      "group_by_issue": "Nach Arbeitselement",
+      "total_hours": "Gesamtstunden",
+      "export": "Exportieren",
+      "export_success": "Sobald der Export bereit ist, können Sie ihn herunterladen",
+      "no_data": "In diesem Zeitraum wurde keine Zeit erfasst.",
+      "duration": "Zeitraum",
+      "duration_all": "Gesamter Zeitraum",
+      "duration_7": "Letzte 7 Tage",
+      "duration_30": "Letzte 30 Tage",
+      "duration_90": "Letzte 90 Tage",
+      "column_member": "Mitglied",
+      "column_day": "Tag",
+      "column_issue": "Arbeitselement",
+      "previous_exports": "Frühere Exporte"
+    }
+  }
+}

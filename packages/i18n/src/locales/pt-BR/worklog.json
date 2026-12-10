@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "Registros de tempo",
+    "add": "Registrar tempo",
+    "hours": "Horas",
+    "minutes": "Minutos",
+    "date": "Data",
+    "description": "Descrição",
+    "description_placeholder": "No que você trabalhou?",
+    "log_time": "Registrar tempo",
+    "empty_state": "Nenhum tempo registrado ainda.",
+    "logged": "registrou",
+    "on": "em",
+    "error": {
+      "hours_required": "Informe pelo menos alguns minutos.",
+      "hours_too_large": "Um único registro não pode exceder 24 horas.",
+      "date_required": "Escolha uma data para este registro.",
+      "log_failed": "Não foi possível registrar a entrada de tempo.",
+      "remove_failed": "Não foi possível remover a entrada de tempo."
+    },
+    "report": {
+      "label": "Relatórios de tempo",
+      "group_by": "Agrupar por",
+      "group_by_user": "Por membro",
+      "group_by_day": "Por dia",
+      "group_by_issue": "Por item de trabalho",
+      "total_hours": "Total de horas",
+      "export": "Exportar",
+      "export_success": "Quando a exportação estiver pronta, você poderá baixá-la",
+      "no_data": "Nenhum tempo registrado neste período.",
+      "duration": "Período",
+      "duration_all": "Todo o período",
+      "duration_7": "Últimos 7 dias",
+      "duration_30": "Últimos 30 dias",
+      "duration_90": "Últimos 90 dias",
+      "column_member": "Membro",
+      "column_day": "Dia",
+      "column_issue": "Item de trabalho",
+      "previous_exports": "Exportações anteriores"
+    }
+  }
+}

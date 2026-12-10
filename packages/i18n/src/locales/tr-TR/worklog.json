@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "Zaman kayıtları",
+    "add": "Zaman kaydedin",
+    "hours": "Saat",
+    "minutes": "Dakika",
+    "date": "Tarih",
+    "description": "Açıklama",
+    "description_placeholder": "Ne üzerinde çalıştınız?",
+    "log_time": "Zaman kaydedin",
+    "empty_state": "Henüz kaydedilmiş zaman yok.",
+    "logged": "kaydetti",
+    "on": "tarihinde",
+    "error": {
+      "hours_required": "En az birkaç dakika girin.",
+      "hours_too_large": "Tek bir kayıt 24 saati aşamaz.",
+      "date_required": "Bu kayıt için bir tarih seçin.",
+      "log_failed": "Zaman kaydı kaydedilemedi.",
+      "remove_failed": "Zaman kaydı silinemedi."
+    },
+    "report": {
+      "label": "Zaman raporları",
+      "group_by": "Gruplandırma ölçütü",
+      "group_by_user": "Üyeye göre",
+      "group_by_day": "Güne göre",
+      "group_by_issue": "İş öğesine göre",
+      "total_hours": "Toplam saat",
+      "export": "Dışa aktar",
+      "export_success": "Dışa aktarma hazır olduğunda indirebileceksiniz",
+      "no_data": "Bu dönemde kaydedilmiş zaman yok.",
+      "duration": "Tarih aralığı",
+      "duration_all": "Tüm zamanlar",
+      "duration_7": "Son 7 gün",
+      "duration_30": "Son 30 gün",
+      "duration_90": "Son 90 gün",
+      "column_member": "Üye",
+      "column_day": "Gün",
+      "column_issue": "İş öğesi",
+      "previous_exports": "Önceki dışa aktarmalar"
+    }
+  }
+}

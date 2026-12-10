@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "工时记录",
+    "add": "记录工时",
+    "hours": "小时",
+    "minutes": "分钟",
+    "date": "日期",
+    "description": "描述",
+    "description_placeholder": "您做了什么工作？",
+    "log_time": "记录工时",
+    "empty_state": "尚未记录工时。",
+    "logged": "记录了",
+    "on": "于",
+    "error": {
+      "hours_required": "请至少输入几分钟。",
+      "hours_too_large": "单条记录不能超过 24 小时。",
+      "date_required": "请为此记录选择日期。",
+      "log_failed": "无法记录该工时条目。",
+      "remove_failed": "无法删除该工时条目。"
+    },
+    "report": {
+      "label": "工时报表",
+      "group_by": "分组方式",
+      "group_by_user": "按成员",
+      "group_by_day": "按天",
+      "group_by_issue": "按工作项",
+      "total_hours": "总工时",
+      "export": "导出",
+      "export_success": "导出准备就绪后，您就可以下载它",
+      "no_data": "此期间没有记录工时。",
+      "duration": "日期范围",
+      "duration_all": "所有时间",
+      "duration_7": "最近 7 天",
+      "duration_30": "最近 30 天",
+      "duration_90": "最近 90 天",
+      "column_member": "成员",
+      "column_day": "日",
+      "column_issue": "工作项",
+      "previous_exports": "以往的导出"
+    }
+  }
+}

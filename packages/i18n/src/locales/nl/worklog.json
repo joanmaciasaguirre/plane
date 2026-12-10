@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "Tijdregistraties",
+    "add": "Tijd registreren",
+    "hours": "Uren",
+    "minutes": "Minuten",
+    "date": "Datum",
+    "description": "Beschrijving",
+    "description_placeholder": "Waaraan heeft u gewerkt?",
+    "log_time": "Tijd registreren",
+    "empty_state": "Nog geen tijd geregistreerd.",
+    "logged": "registreerde",
+    "on": "op",
+    "error": {
+      "hours_required": "Voer ten minste een paar minuten in.",
+      "hours_too_large": "Een enkele invoer kan niet meer dan 24 uur bedragen.",
+      "date_required": "Kies een datum voor deze invoer.",
+      "log_failed": "De tijdregistratie kon niet worden opgeslagen.",
+      "remove_failed": "De tijdregistratie kon niet worden verwijderd."
+    },
+    "report": {
+      "label": "Tijdrapporten",
+      "group_by": "Groeperen op",
+      "group_by_user": "Op lid",
+      "group_by_day": "Op dag",
+      "group_by_issue": "Op werkitem",
+      "total_hours": "Totaal aantal uren",
+      "export": "Exporteren",
+      "export_success": "Zodra de export gereed is, kunt u deze downloaden",
+      "no_data": "Geen tijd geregistreerd in deze periode.",
+      "duration": "Periode",
+      "duration_all": "Alle tijd",
+      "duration_7": "Laatste 7 dagen",
+      "duration_30": "Laatste 30 dagen",
+      "duration_90": "Laatste 90 dagen",
+      "column_member": "Lid",
+      "column_day": "Dag",
+      "column_issue": "Werkitem",
+      "previous_exports": "Eerdere exports"
+    }
+  }
+}

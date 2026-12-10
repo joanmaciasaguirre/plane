@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "Výkazy práce",
+    "add": "Zaznamenať čas",
+    "hours": "Hodiny",
+    "minutes": "Minúty",
+    "date": "Dátum",
+    "description": "Popis",
+    "description_placeholder": "Na čom ste pracovali?",
+    "log_time": "Zaznamenať čas",
+    "empty_state": "Zatiaľ nie je zaznamenaný žiadny čas.",
+    "logged": "zaznamenal(a)",
+    "on": "dňa",
+    "error": {
+      "hours_required": "Zadajte aspoň niekoľko minút.",
+      "hours_too_large": "Jeden záznam nemôže prekročiť 24 hodín.",
+      "date_required": "Vyberte dátum pre tento záznam.",
+      "log_failed": "Záznam sa nepodarilo uložiť.",
+      "remove_failed": "Záznam sa nepodarilo odstrániť."
+    },
+    "report": {
+      "label": "Časové výkazy",
+      "group_by": "Zoskupiť podľa",
+      "group_by_user": "Podľa člena",
+      "group_by_day": "Podľa dňa",
+      "group_by_issue": "Podľa pracovnej položky",
+      "total_hours": "Celkový počet hodín",
+      "export": "Exportovať",
+      "export_success": "Po dokončení exportu si ho budete môcť stiahnuť",
+      "no_data": "V tomto období nie je zaznamenaný žiadny čas.",
+      "duration": "Časové rozpätie",
+      "duration_all": "Celé obdobie",
+      "duration_7": "Posledných 7 dní",
+      "duration_30": "Posledných 30 dní",
+      "duration_90": "Posledných 90 dní",
+      "column_member": "Člen",
+      "column_day": "Deň",
+      "column_issue": "Pracovná položka",
+      "previous_exports": "Predchádzajúce exporty"
+    }
+  }
+}

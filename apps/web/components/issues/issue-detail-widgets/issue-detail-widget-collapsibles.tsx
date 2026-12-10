@@ -16,6 +16,7 @@ import { AttachmentsCollapsible } from "./attachments";
 import { LinksCollapsible } from "./links";
 import { RelationsCollapsible } from "./relations";
 import { SubIssuesCollapsible } from "./sub-issues";
+import { WorklogsCollapsible } from "./worklogs";
 
 type Props = {
   workspaceSlug: string;
@@ -49,6 +50,10 @@ export const IssueDetailWidgetCollapsibles = observer(function IssueDetailWidget
   const shouldRenderAttachments =
     attachmentsCount > 0 ||
     (!!attachmentUploads && attachmentUploads.length > 0 && !hideWidgets?.includes("attachments"));
+  // Unlike the other widgets, worklogs are always shown (not gated on an existing count): the
+  // count comes from a lazy per-issue fetch, so gating on it would hide the section - and the
+  // "Add worklog" button inside it - until a worklog already exists.
+  const shouldRenderWorklogs = !hideWidgets?.includes("worklogs");
 
   return (
     <div className="flex flex-col">
@@ -85,6 +90,14 @@ export const IssueDetailWidgetCollapsibles = observer(function IssueDetailWidget
           issueId={issueId}
           disabled={disabled}
           issueServiceType={issueServiceType}
+        />
+      )}
+      {shouldRenderWorklogs && (
+        <WorklogsCollapsible
+          workspaceSlug={workspaceSlug}
+          projectId={projectId}
+          issueId={issueId}
+          disabled={disabled}
         />
       )}
     </div>

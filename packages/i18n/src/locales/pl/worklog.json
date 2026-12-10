@@ -1,0 +1,42 @@
+{
+  "worklog": {
+    "label": "Dzienniki pracy",
+    "add": "Zarejestruj czas",
+    "hours": "Godziny",
+    "minutes": "Minuty",
+    "date": "Data",
+    "description": "Opis",
+    "description_placeholder": "Nad czym pracowano?",
+    "log_time": "Zarejestruj czas",
+    "empty_state": "Nie zarejestrowano jeszcze czasu.",
+    "logged": "zarejestrował(a)",
+    "on": "w dniu",
+    "error": {
+      "hours_required": "Wprowadź przynajmniej kilka minut.",
+      "hours_too_large": "Jeden wpis nie może przekroczyć 24 godzin.",
+      "date_required": "Wybierz datę dla tego wpisu.",
+      "log_failed": "Nie udało się zapisać wpisu czasu.",
+      "remove_failed": "Nie udało się usunąć wpisu czasu."
+    },
+    "report": {
+      "label": "Raporty czasu",
+      "group_by": "Grupuj według",
+      "group_by_user": "Według członka",
+      "group_by_day": "Według dnia",
+      "group_by_issue": "Według elementu pracy",
+      "total_hours": "Suma godzin",
+      "export": "Eksportuj",
+      "export_success": "Po przygotowaniu eksportu będzie można go pobrać",
+      "no_data": "W tym okresie nie zarejestrowano czasu.",
+      "duration": "Zakres dat",
+      "duration_all": "Cały czas",
+      "duration_7": "Ostatnie 7 dni",
+      "duration_30": "Ostatnie 30 dni",
+      "duration_90": "Ostatnie 90 dni",
+      "column_member": "Członek",
+      "column_day": "Dzień",
+      "column_issue": "Element pracy",
+      "previous_exports": "Poprzednie eksporty"
+    }
+  }
+}
