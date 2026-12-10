@@ -33,6 +33,7 @@ from plane.db.models import (
     Module,
     ModuleIssue,
     IssueLink,
+    IssueWorklog,
     FileAsset,
     IssueReaction,
     CommentReaction,
@@ -626,6 +627,37 @@ class IssueLinkLiteSerializer(BaseSerializer):
             "created_at",
         ]
         read_only_fields = fields
+
+
+class IssueWorklogSerializer(BaseSerializer):
+    logged_by_detail = UserLiteSerializer(read_only=True, source="logged_by")
+    created_by_detail = UserLiteSerializer(read_only=True, source="created_by")
+
+    class Meta:
+        model = IssueWorklog
+        fields = "__all__"
+        read_only_fields = [
+            "workspace",
+            "project",
+            "issue",
+            "logged_by",
+            "created_by",
+            "updated_by",
+            "created_at",
+            "updated_at",
+        ]
+
+    def validate_hours(self, value):
+        if value <= 0:
+            raise serializers.ValidationError("Logged hours must be greater than 0.")
+        if value > 24:
+            raise serializers.ValidationError("A single worklog entry cannot exceed 24 hours.")
+        return value
+
+    def validate_logged_date(self, value):
+        if value > timezone.now().date():
+            raise serializers.ValidationError("Logged date cannot be in the future.")
+        return value
 
 
 class IssueAttachmentSerializer(BaseSerializer):

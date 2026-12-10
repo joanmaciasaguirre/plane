@@ -153,6 +153,7 @@ from .issue.sub_issue import SubIssuesEndpoint
 from .issue.subscriber import IssueSubscriberViewSet
 
 from .issue.version import IssueVersionEndpoint, WorkItemDescriptionVersionEndpoint
+from .issue.worklog import IssueWorklogViewSet
 
 from .module.base import (
     ModuleViewSet,

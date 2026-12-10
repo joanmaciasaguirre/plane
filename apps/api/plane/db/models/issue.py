@@ -384,6 +384,25 @@ class IssueLink(ProjectBaseModel):
         return f"{self.issue.name} {self.url}"
 
 
+class IssueWorklog(ProjectBaseModel):
+    issue = models.ForeignKey("db.Issue", on_delete=models.CASCADE, related_name="issue_worklogs")
+    # Who the logged time belongs to; kept separate from created_by so a future admin-on-behalf-of
+    # override doesn't require a migration.
+    logged_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="issue_worklogs")
+    hours = models.DecimalField(max_digits=6, decimal_places=2)
+    description = models.TextField(blank=True)
+    logged_date = models.DateField()
+
+    class Meta:
+        verbose_name = "Issue Worklog"
+        verbose_name_plural = "Issue Worklogs"
+        db_table = "issue_worklogs"
+        ordering = ("-logged_date", "-created_at")
+
+    def __str__(self):
+        return f"{self.issue.name} {self.hours}h on {self.logged_date}"
+
+
 def get_upload_path(instance, filename):
     filename = sanitize_filename(filename) or uuid4().hex
     return f"{instance.workspace.id}/{uuid4().hex}-{filename}"
