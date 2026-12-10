@@ -10,6 +10,7 @@ import {
   EstimateOutline,
   IntakeOutline,
   LabelsOutline,
+  LayersOutline,
   MembersOutline,
   ModuleOutline,
   PagesOutline,
@@ -34,5 +35,6 @@ export const PROJECT_SETTINGS_ICONS: Record<TProjectSettingsTabs, IconGlyph | Re
   states: StateOutline,
   labels: LabelsOutline,
   estimates: EstimateOutline,
+  issue_types: LayersOutline,
   automations: TriggerOutline,
 };

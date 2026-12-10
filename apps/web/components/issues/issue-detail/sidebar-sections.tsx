@@ -12,6 +12,7 @@ import {
   CyclesOutline,
   EstimateOutline,
   LabelsOutline,
+  LayersOutline,
   ModuleOutline,
   ParentOutline,
   UpdatedAtOutline,
@@ -22,6 +23,7 @@ import { calculateTimeAgo, cn, renderFormattedDate } from "@plane/utils";
 // components
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
+import { TypeSelect } from "@/components/dropdowns/type/type-select";
 import { IssueParentSelectRoot } from "@/components/issues/parent-select-root";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
@@ -111,6 +113,21 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
 
       <div className={cn("flex flex-col gap-5", { "opacity-60": disabled })}>
         <IssueDetailSidebarGroup label={t("common.details")}>
+          <SidebarPropertyListItem icon={LayersOutline} label={t("issue_type.label", { count: 1 })}>
+            <TypeSelect
+              value={issue.type_id}
+              onChange={(val: string) =>
+                issueOperations.update(workspaceSlug, projectId, issueId, { type_id: val || null })
+              }
+              projectId={projectId}
+              disabled={disabled}
+              variant="select-ghost-md"
+              className="h-8"
+              placeholder={t("common.none")}
+              tooltip
+            />
+          </SidebarPropertyListItem>
+
           <SidebarPropertyListItem icon={ParentOutline} label={t("common.parent")}>
             <IssueParentSelectRoot
               className="w-full grow"

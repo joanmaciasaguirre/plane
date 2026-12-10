@@ -28,6 +28,7 @@ import { MemberSelect } from "@/components/dropdowns/member/member-select";
 import { ModuleSelect } from "@/components/dropdowns/module/module-select";
 import { PrioritySelect } from "@/components/dropdowns/priority/priority-select";
 import { StateSelect } from "@/components/dropdowns/state/state-select";
+import { TypeSelect } from "@/components/dropdowns/type/type-select";
 import { ParentIssuesListModal } from "@/components/issues/parent-issues-list-modal";
 import { IssueIdentifier } from "@/components/issues/issue-detail/issue-identifier";
 // hooks
@@ -105,6 +106,25 @@ export const IssueDefaultProperties = observer(function IssueDefaultProperties(p
           />
         )}
       />
+      {projectId && (
+        <Controller
+          control={control}
+          name="type_id"
+          render={({ field: { value, onChange } }) => (
+            <TypeSelect
+              testId="create-work-item-type-select"
+              projectId={projectId}
+              value={value}
+              onChange={(typeId) => {
+                onChange(typeId || null);
+                handleFormChange();
+              }}
+              variant="pill-md"
+              tabIndex={getIndex("type_id")}
+            />
+          )}
+        />
+      )}
       <Controller
         control={control}
         name="priority"

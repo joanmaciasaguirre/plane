@@ -30,6 +30,7 @@ export type TProjectSettingsTabs =
   | "states"
   | "labels"
   | "estimates"
+  | "issue_types"
   | "automations";
 export type TProjectSettingsItem = {
   key: TProjectSettingsTabs;
