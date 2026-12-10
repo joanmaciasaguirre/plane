@@ -154,6 +154,8 @@ from .issue.subscriber import IssueSubscriberViewSet
 
 from .issue.version import IssueVersionEndpoint, WorkItemDescriptionVersionEndpoint
 from .issue.worklog import IssueWorklogViewSet
+
+from .issue_type.base import IssueTypeViewSet, ProjectIssueTypeViewSet
 from .worklog.report import ProjectWorklogReportEndpoint, WorkspaceWorklogReportEndpoint
 
 from .module.base import (
